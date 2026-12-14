@@ -3,69 +3,304 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1c">
 <title>AutoPilot AI Ultra</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#172338;border-bottom:1px solid #293950}
-h1{font-size:23px;margin:0}
-header p{color:#94a3b8;font-size:13px}
-main{padding:18px;max-width:850px;margin:auto}
-.card{background:#1b2a40;border:1px solid #30425c;border-radius:14px;padding:18px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 12px}
-p{color:#b8c5d6;line-height:1.5}
-.status{color:#4ade80;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{background:#2563eb;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;width:100%;margin-top:8px}
-button:active{opacity:.8}
-small{color:#94a3b8}
-footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:#080e1c;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111c32;border-bottom:1px solid #263858}
+header h1{margin:0;font-size:23px}
+header p{color:#9aaccb;font-size:12px}
+main{max-width:1050px;margin:auto;padding:15px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+nav button{min-width:112px;width:auto;margin:0}
+button{background:#2864e8;color:white;border:0;border-radius:9px;padding:12px;font-weight:bold;cursor:pointer}
+button.secondary{background:#293a57}
+button.danger{background:#9b3545}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;background:#0a1427;color:white;border:1px solid #354867;border-radius:8px}
+textarea{min-height:90px}
+.card{background:#121e34;border:1px solid #293b5a;border-radius:13px;padding:16px;margin-bottom:13px}
+h2{font-size:17px;margin:0 0 13px}
+h3{font-size:14px}
+p,.muted{color:#aab9d1;line-height:1.5;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.panel{display:none}
+.panel.active{display:block}
+.stat{font-size:23px;font-weight:bold;color:#70a7ff}
+.green{color:#4ade80}
+.yellow{color:#facc15}
+small{color:#91a2bf}
+.item{padding:10px 0;border-bottom:1px solid #293b5a;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row button{width:auto}
+footer{text-align:center;color:#71829e;padding:25px;font-size:12px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
 <h1>AutoPilot AI Ultra</h1>
-<p>Your Smart Automation Dashboard</p>
+<p>Personal Automation & Smart Control Center</p>
+<p>System Status: <span class="green">DASHBOARD ONLINE</span></p>
 </header>
 <main>
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('agent')">AI Agent</button>
+<button onclick="show('tabs')">Tab Manager</button>
+<button onclick="show('proxy')">Proxy Manager</button>
+<button onclick="show('device')">Device Manager</button>
+<button onclick="show('network')">Network</button>
+<button onclick="show('timer')">Timer</button>
+<button onclick="show('platforms')">Platforms</button>
+<button onclick="show('automation')">Automation</button>
+<button onclick="show('analytics')">Analytics</button>
+<button onclick="show('settings')">Settings</button>
+</nav>
+
+<section id="home" class="panel active">
 <div class="card">
-<h2>System Overview</h2>
-<p>Platform Status: <span class="status">ONLINE</span></p>
-<p>Project: AutoPilot AI Ultra</p>
-<p>Version: 1.0 Foundation</p>
+<h2>Welcome to AutoPilot AI Ultra</h2>
+<p>Your personal smart control center.</p>
+<div class="grid">
+<div><small>Saved URLs</small><div class="stat" id="homeUrls">0</div></div>
+<div><small>Proxy Profiles</small><div class="stat" id="homeProxies">0</div></div>
+<div><small>Selected Tab Limit</small><div class="stat" id="homeTabs">10</div></div>
+<div><small>Network</small><div class="stat" id="homeNetwork">Unknown</div></div>
+</div>
 </div>
 <div class="grid">
-<div class="card">
-<h2>Website Monitoring</h2>
-<p>Monitor website availability and response status.</p>
-<button onclick="alert('Website monitoring module is coming soon.')">Open Monitoring</button>
+<div class="card"><h3>AI Agent</h3><p>Smart assistance and task guidance.</p><button onclick="show('agent')">Open Agent</button></div>
+<div class="card"><h3>Tab Manager</h3><p>Manage browsing sessions.</p><button onclick="show('tabs')">Manage Tabs</button></div>
+<div class="card"><h3>Proxy Manager</h3><p>Save and organize proxy profiles.</p><button onclick="show('proxy')">Manage Proxies</button></div>
+<div class="card"><h3>Device Manager</h3><p>Device and permission information.</p><button onclick="show('device')">Device Details</button></div>
 </div>
+</section>
+
+<section id="agent" class="panel">
 <div class="card">
-<h2>Network Diagnostics</h2>
-<p>Tools for checking your network connection.</p>
-<button onclick="alert('Network diagnostics module is coming soon.')">Open Diagnostics</button>
-</div>
-<div class="card">
-<h2>Analytics</h2>
-<p>Review genuine website and project performance.</p>
-<button onclick="alert('Analytics module is coming soon.')">Open Analytics</button>
-</div>
-<div class="card">
-<h2>Settings</h2>
-<p>Manage your application preferences.</p>
-<button onclick="alert('Settings module is coming soon.')">Open Settings</button>
+<h2>AI Agent Assistant</h2>
+<p class="green">Local assistant interface ready</p>
+<p>This assistant provides built-in guidance. Online AI reasoning requires a connected backend.</p>
+<textarea id="agentQuestion" placeholder="Write your task or question..."></textarea>
+<button onclick="askAgent()">Ask Assistant</button>
+<div class="card" id="agentAnswer">
+<p>Welcome! I can help organize URLs, explain settings, plan tasks and troubleshoot your dashboard.</p>
 </div>
 </div>
 <div class="card">
-<h2>Development Progress</h2>
-<p>Phase 1: Project Foundation <span class="status">Completed</span></p>
-<p>Phase 2: Dashboard Interface <span class="status">In Progress</span></p>
-<p>Phase 3: Functional Modules <span class="status">Upcoming</span></p>
+<h2>Agent Tools</h2>
+<div class="item">Task Planner: organize your work.</div>
+<div class="item">Website Helper: manage saved website links.</div>
+<div class="item">Device Helper: explain device information.</div>
+<div class="item">Network Helper: troubleshoot connectivity.</div>
+<div class="item">Project Assistant: track development progress.</div>
 </div>
+</section>
+
+<section id="tabs" class="panel">
+<div class="card">
+<h2>Tab Manager</h2>
+<p>Choose a requested session capacity. Actual browser tabs depend on Android memory and browser limits.</p>
+<label>Requested tab capacity</label>
+<input id="tabLimit" type="number" min="1" max="100" value="10">
+<button onclick="saveTabLimit()">Save Tab Capacity</button>
+<p id="tabStatus" class="green">Capacity setting: 10</p>
+</div>
+<div class="card">
+<h2>Open a Website</h2>
+<input id="tabUrl" type="url" placeholder="https://example.com">
+<button onclick="openWebsite()">Open in Browser</button>
+<p id="openStatus"></p>
+<small>Each website opens through your normal browser. This does not create hidden browser sessions.</small>
+</div>
+</section>
+
+<section id="proxy" class="panel">
+<div class="card">
+<h2>Proxy Manager</h2>
+<p>Save and organize proxy connection details. This panel does not automatically apply proxies to Android or other apps.</p>
+<input id="proxyName" placeholder="Profile name">
+<select id="proxyType">
+<option>HTTP</option><option>HTTPS</option><option>SOCKS5</option>
+</select>
+<input id="proxyHost" placeholder="Host or IP">
+<input id="proxyPort" placeholder="Port">
+<button onclick="saveProxy()">Save Proxy Profile</button>
+<div id="proxyList"></div>
+</div>
+</section>
+
+<section id="device" class="panel">
+<div class="card">
+<h2>Device Manager</h2>
+<div id="deviceInfo">Device information not loaded.</div>
+<button onclick="loadDevice()">Refresh Device Information</button>
+</div>
+<div class="card">
+<h2>Android Permissions</h2>
+<p>Root access: <span class="yellow">Not verified</span></p>
+<p>Shizuku: <span class="yellow">Not verified</span></p>
+<p>These statuses require a native Android integration to detect automatically.</p>
+</div>
+</section>
+
+<section id="network" class="panel">
+<div class="card">
+<h2>Network Manager</h2>
+<p id="onlineStatus">Checking connection...</p>
+<p id="connectionType">Connection type: Not available</p>
+<button onclick="loadNetwork()">Check Network Again</button>
+<p class="muted">Wi-Fi and mobile data are supported by the Android browser. Network details depend on browser permissions.</p>
+</div>
+</section>
+
+<section id="timer" class="panel">
+<div class="card">
+<h2>Session Timer</h2>
+<label>Session duration (seconds)</label>
+<input id="sessionTime" type="number" min="1" value="60">
+<button onclick="saveTimer()">Save Timer Setting</button>
+<p id="timerStatus">Timer setting: 60 seconds</p>
+<p class="muted">This setting is for personal session organization, not automatic advertisement refreshing.</p>
+</div>
+</section>
+
+<section id="platforms" class="panel">
+<div class="card">
+<h2>Platform Manager</h2>
+<p>Save your platform links for easy access and manage genuine performance records.</p>
+<input id="platformName" placeholder="Platform name">
+<input id="platformUrl" type="url" placeholder="Platform or page URL">
+<button onclick="savePlatform()">Save Platform</button>
+<div id="platformList"></div>
+</div>
+<div class="card">
+<h3>Supported Platforms</h3>
+<div class="item">Adsterra: link and account management</div>
+<div class="item">Google AdSense: account and genuine performance review</div>
+<div class="item">Facebook Pages: page link and authentic analytics</div>
+</div>
+</section>
+
+<section id="automation" class="panel">
+<div class="card">
+<h2>Automation Center</h2>
+<p>Personal task organization and approved workflow controls.</p>
+<input id="taskName" placeholder="Enter a task name">
+<button onclick="saveTask()">Add Task</button>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="analytics" class="panel">
+<div class="card">
+<h2>Dashboard Analytics</h2>
+<p>Saved URLs: <b id="analyticsUrls">0</b></p>
+<p>Saved proxy profiles: <b id="analyticsProxies">0</b></p>
+<p>Saved platforms: <b id="analyticsPlatforms">0</b></p>
+<p>Saved tasks: <b id="analyticsTasks">0</b></p>
+<p class="muted">These are local dashboard records, not advertising impressions or verified website traffic.</p>
+</div>
+</section>
+
+<section id="settings" class="panel">
+<div class="card">
+<h2>Application Settings</h2>
+<p>Storage: Browser local storage</p>
+<p>Interface: Mobile-first</p>
+<p>Internet requirement: Depends on the selected task</p>
+<button class="secondary" onclick="refreshAll()">Refresh Dashboard</button>
+</div>
+<div class="card">
+<h2>Data Management</h2>
+<button class="danger" onclick="clearLocalData()">Clear Saved Dashboard Data</button>
+<p class="muted">This deletes saved URLs, profiles, platforms and tasks from this browser.</p>
+</div>
+</section>
+<footer>AutoPilot AI Ultra · Personal Smart Control Center</footer>
 </main>
-<footer>AutoPilot AI Ultra · Built for legitimate automation</footer>
+<script>
+function read(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}}
+function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function show(id){
+document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+refreshAll();
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function askAgent(){
+let q=document.getElementById("agentQuestion").value.trim();
+if(!q){alert("Please enter a task.");return}
+let answer="I can help organize this task. First, check the relevant module in the dashboard. For advanced online AI assistance, a secure AI backend must be connected. Your request: "+q;
+document.getElementById("agentAnswer").textContent=answer;
+}
+function saveTabLimit(){
+let n=Number(document.getElementById("tabLimit").value);
+if(!Number.isInteger(n)||n<1||n>100){alert("Choose a number from 1 to 100.");return}
+localStorage.setItem("ap_tab_limit",n);
+document.getElementById("tabStatus").textContent="Saved requested capacity: "+n;
+refreshAll();
+}
+function openWebsite(){
+let u=document.getElementById("tabUrl").value.trim();
+try{let x=new URL(u);if(!["http:","https:"].includes(x.protocol))throw 0;window.open(x.href,"_blank","noopener");document.getElementById("openStatus").textContent="Website sent to browser."}
+catch(e){document.getElementById("openStatus").textContent="Enter a valid website URL."}
+}
+function saveProxy(){
+let n=proxyName.value.trim(),h=proxyHost.value.trim(),p=proxyPort.value.trim();
+if(!n||!h||!p){alert("Complete all proxy fields.");return}
+let a=read("ap_proxies");a.push({n,h,p,t:proxyType.value});write("ap_proxies",a);
+proxyName.value="";proxyHost.value="";proxyPort.value="";refreshAll();
+}
+function savePlatform(){
+let n=platformName.value.trim(),u=platformUrl.value.trim();
+try{new URL(u)}catch(e){alert("Enter a valid URL.");return}
+if(!n){alert("Enter platform name.");return}
+let a=read("ap_platforms");a.push({n,u});write("ap_platforms",a);
+platformName.value="";platformUrl.value="";refreshAll();
+}
+function saveTask(){
+let n=taskName.value.trim();if(!n)return;
+let a=read("ap_tasks");a.push({n,done:false});write("ap_tasks",a);
+taskName.value="";refreshAll();
+}
+function removeItem(k,i){let a=read(k);a.splice(i,1);write(k,a);refreshAll()}
+function loadDevice(){
+document.getElementById("deviceInfo").textContent=
+"Browser: "+navigator.userAgent+" | Screen: "+screen.width+" × "+screen.height+" | Language: "+navigator.language+" | Platform: "+(navigator.platform||"Unknown");
+}
+function loadNetwork(){
+document.getElementById("onlineStatus").textContent=navigator.onLine?"Internet status: Browser reports online":"Internet status: Offline";
+let c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+document.getElementById("connectionType").textContent="Connection type: "+(c?(c.type||c.effectiveType||"Not disclosed by browser"):"Not disclosed by browser");
+}
+function saveTimer(){
+let n=Number(sessionTime.value);if(!Number.isInteger(n)||n<1){alert("Enter a valid duration.");return}
+localStorage.setItem("ap_timer",n);timerStatus.textContent="Saved session setting: "+n+" seconds";
+}
+function refreshAll(){
+let u=read("ap_urls"),p=read("ap_proxies"),s=read("ap_platforms"),t=read("ap_tasks");
+homeUrls.textContent=u.length;homeProxies.textContent=p.length;
+homeTabs.textContent=localStorage.getItem("ap_tab_limit")||10;
+analyticsUrls.textContent=u.length;analyticsProxies.textContent=p.length;
+analyticsPlatforms.textContent=s.length;analyticsTasks.textContent=t.length;
+urllist.innerHTML=u.map((x,i)=>'<div class="item">'+safe(x.n)+' <a href="'+safe(x.u)+'" target="_blank" rel="noopener">Open</a> <button class="danger" onclick="removeItem(\\'ap_urls\\','+i+')">Delete</button></div>').join("");
+proxyList.innerHTML=p.map((x,i)=>'<div class="item">'+safe(x.n)+' · '+safe(x.t)+' · '+safe(x.h)+':'+safe(x.p)+' <button class="danger" onclick="removeItem(\\'ap_proxies\\','+i+')">Delete</button></div>').join("");
+platformList.innerHTML=s.map((x,i)=>'<div class="item">'+safe(x.n)+' <a href="'+safe(x.u)+'" target="_blank" rel="noopener">Open</a> <button class="danger" onclick="removeItem(\\'ap_platforms\\','+i+')">Delete</button></div>').join("");
+taskList.innerHTML=t.map((x,i)=>'<div class="item">'+safe(x.n)+' <button class="danger" onclick="removeItem(\\'ap_tasks\\','+i+')">Delete</button></div>').join("");
+}
+function clearLocalData(){
+if(!confirm("Delete all locally saved dashboard data?"))return;
+["ap_urls","ap_proxies","ap_platforms","ap_tasks"].forEach(k=>localStorage.removeItem(k));
+refreshAll();
+}
+window.addEventListener("online",loadNetwork);
+window.addEventListener("offline",loadNetwork);
+loadDevice();loadNetwork();refreshAll();
+</script>
 </body>
 </html>
